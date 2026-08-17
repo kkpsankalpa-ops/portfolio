@@ -162,12 +162,35 @@
   .stop h3 { font-size: 1.1rem; margin-bottom: 4px; }
   .stop p { color: var(--ink-soft); font-size: 0.92rem; max-width: 60ch; }
 
-  /* CONTACT */
+/* CONTACT */
   .contact { background: var(--ink); color: var(--paper); }
   .contact .wrap { text-align: center; }
   .contact h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 14px; }
   .contact p { color: rgba(245,241,230,0.75); max-width: 50ch; margin: 0 auto 32px; }
   .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  .contact-form {
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: left;
+    display: grid;
+    gap: 14px;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line-on-dark);
+    background: rgba(245,241,230,0.08);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(245,241,230,0.5); }
+  .contact-form textarea { min-height: 120px; resize: vertical; }
+  .contact-form button { justify-self: start; border: none; cursor: pointer; }
 
   footer { padding: 28px 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
 
@@ -355,10 +378,14 @@
     <div class="eyebrow" style="color:var(--gold);">Get in touch</div>
     <h2>Let's plan something worth attending.</h2>
     <p>Open to internships, placements, and collaboration in events, tourism, and hospitality.</p>
-    <div class="contact-links">
-      <a href="mailto:kkpsankalpa@gmail.com" class="btn btn-primary">Email me</a>
-      <a href="#" class="btn btn-ghost">LinkedIn</a>
-    </div>
+    <form action="https://formspree.io/f/xwlerlgz" method="POST" class="contact-form">
+  <input type="email" name="email" placeholder="Your email" required>
+  <textarea name="message" placeholder="Your message" required></textarea>
+  <button type="submit" class="btn btn-primary">Send message</button>
+</form>
+<div class="contact-links" style="margin-top: -42px; margin-left: 355px;">
+  <a href="#" class="btn btn-ghost">LinkedIn</a>
+</div>
   </div>
 </section>
 
