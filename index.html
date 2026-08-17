@@ -162,12 +162,17 @@
   .stop h3 { font-size: 1.1rem; margin-bottom: 4px; }
   .stop p { color: var(--ink-soft); font-size: 0.92rem; max-width: 60ch; }
 
-/* CONTACT */
+/* /* CONTACT */
   .contact { background: var(--ink); color: var(--paper); }
   .contact .wrap { text-align: center; }
   .contact h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 14px; }
   .contact p { color: rgba(245,241,230,0.75); max-width: 50ch; margin: 0 auto 32px; }
   .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  .contact-links--linkedin {
+    margin-top: -42px;
+    margin-left: 20px;
+  }
 
   .contact-form {
     max-width: 480px;
@@ -199,6 +204,10 @@
     .pass { transform: none; margin-top: 12px; }
     .about-grid, .skills-grid { grid-template-columns: 1fr; }
     .nav-links { display: none; }
+    .contact-links--linkedin {
+      margin-top: 10px;
+      margin-left: 0;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -383,7 +392,7 @@
   <textarea name="message" placeholder="Your message" required></textarea>
   <button type="submit" class="btn btn-primary">Send message</button>
 </form>
-<div class="contact-links" style="margin-top: -42px; margin-left: 355px;">
+<div class="contact-links contact-links--linkedin">
   <a href="#" class="btn btn-ghost">LinkedIn</a>
 </div>
   </div>
