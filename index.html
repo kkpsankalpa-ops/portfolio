@@ -5,98 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pathum Sankalpa | Events, Tourism &amp; Hospitality</title>
 <meta name="description" content="Pathum Sankalpa is an Event, Tourism and Hospitality Management student at NSBM Green University, open to internships, placements and collaboration.">
-<meta name="theme-color" content="#1450AE">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111C4A'/%3E%3Crect x='14.5' y='4' width='3' height='4' fill='%23FFE9B8'/%3E%3Crect x='8' y='8' width='16' height='17' rx='6' fill='%23FFB65C'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0D2B36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D2B36'/%3E%3Crect x='6' y='6' width='12' height='20' rx='3' fill='%23F5A93F'/%3E%3Crect x='20' y='14' width='6' height='12' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 
-<!-- The painted world. It stays put while the page scrolls over it. -->
-<div class="stage" aria-hidden="true">
-  <div class="world" id="world">
-    <div class="layer" id="sky">
-      <picture class="day"><source media="(max-aspect-ratio: 7/10)" srcset="art/sky-day-s.webp"><img src="art/sky-day.webp" alt="" fetchpriority=high></picture>
-      <picture class="sunset"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/sky-sunset-s.webp"><img data-src="art/sky-sunset.webp" alt=""></picture>
-      <picture class="night"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/sky-night-s.webp"><img data-src="art/sky-night.webp" alt=""></picture>
-    </div>
-    <div class="layer" id="far">
-      <picture class="day"><source media="(max-aspect-ratio: 7/10)" srcset="art/far-day-s.webp"><img src="art/far-day.webp" alt="" fetchpriority=high></picture>
-      <picture class="sunset"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/far-sunset-s.webp"><img data-src="art/far-sunset.webp" alt=""></picture>
-      <picture class="night"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/far-night-s.webp"><img data-src="art/far-night.webp" alt=""></picture>
-    </div>
-    <div class="layer" id="mid">
-      <picture class="day"><source media="(max-aspect-ratio: 7/10)" srcset="art/mid-day-s.webp"><img src="art/mid-day.webp" alt="" fetchpriority=high></picture>
-      <picture class="sunset"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/mid-sunset-s.webp"><img data-src="art/mid-sunset.webp" alt=""></picture>
-      <picture class="night"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/mid-night-s.webp"><img data-src="art/mid-night.webp" alt=""></picture>
-    </div>
-    <div class="layer" id="near">
-      <picture class="day"><source media="(max-aspect-ratio: 7/10)" srcset="art/near-day-s.webp"><img src="art/near-day.webp" alt="" fetchpriority=high></picture>
-      <picture class="sunset"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/near-sunset-s.webp"><img data-src="art/near-sunset.webp" alt=""></picture>
-      <picture class="night"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/near-night-s.webp"><img data-src="art/near-night.webp" alt=""></picture>
-      <svg id="set" viewBox="0 0 2400 1900"></svg>
-    </div>
-  </div>
-  <canvas id="air"></canvas>
-  <div class="scrim morning" id="morning"></div>
-  <div class="scrim" id="scrim"></div>
+<!-- One set of panels for the whole page. script.js morphs each one between the
+     [data-slot] boxes laid out in the sections below. -->
+<div class="panels" id="panels" aria-hidden="true">
+  <figure data-panel="venue"><img src="img/venue.webp" alt=""></figure>
+  <figure data-panel="lobby"><img src="img/lobby.webp" alt=""></figure>
+  <figure data-panel="print"><img src="img/print.webp" alt=""></figure>
+  <figure data-panel="drinks"><img src="img/drinks.webp" alt=""></figure>
+  <figure data-panel="crew"><img src="img/crew.webp" alt=""></figure>
+  <figure data-panel="event" class="todo"><span>Your event photo</span></figure>
+  <figure data-panel="portrait" class="todo"><span>Your photo</span></figure>
 </div>
 
-<nav aria-label="Main">
-  <a class="name" href="#top">Pathum Sankalpa</a>
+<nav aria-label="Main" id="nav">
+  <a class="mark" href="#top" id="mark">Pathum Sankalpa</a>
   <ul>
     <li><a href="#about">About</a></li>
-    <li><a href="#focus">Focus</a></li>
-    <li><a href="#plan">Plan</a></li>
+    <li><a href="#event">Event</a></li>
+    <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
-<p class="clock" id="clock" aria-hidden="true"><b>09:00</b> <span>A clear morning</span></p>
 
 <main id="top">
-  <header class="chapter hero" data-chapter>
-    <div class="wrap">
-      <h1>I plan the day guests remember.</h1>
-      <p>I'm Pathum, an events, tourism and hospitality student. Scroll, and watch one come together.</p>
-    </div>
-  </header>
+  <div class="deck" id="deck">
+    <div class="anchors"><i id="about"></i><i id="path"></i><i id="event"></i><i id="skills"></i></div>
+    <div class="screen">
+      <header class="slide hero" data-stage>
+        <div class="slot" data-slot="venue"></div>
+        <div class="hero-text">
+          <h1 id="big">Pathum Sankalpa</h1>
+          <div class="t">
+            <p>Event, tourism and hospitality student, looking for internships and placements.</p>
+            <div class="actions"><a class="btn" data-link="cv">Download CV</a><a class="btn line" href="#contact">Contact me</a></div>
+          </div>
+        </div>
+        <div class="slot" data-slot="portrait"></div>
+      </header>
 
-  <section class="chapter tall" id="about" data-chapter>
-    <div class="pin"><div class="wrap">
-      <div class="copy rise">
-        <h2>Built around the guest, not just the plan</h2>
-        <p>I'm interested in how a destination or experience is designed, how it's marketed, and how it actually feels to the people going through it.</p>
-        <dl>
-          <div><dt>Degree</dt><dd>BSc (Hons) Event, Tourism &amp; Hospitality Management</dd></div>
-          <div><dt>University</dt><dd>NSBM Green University, Plymouth University pathway</dd></div>
-          <div><dt>Stage</dt><dd>Year 3, Semester 1</dd></div>
-          <div><dt>Tools</dt><dd>Canva, Excel, event platforms</dd></div>
-        </dl>
-      </div>
-    </div></div>
-  </section>
+      <section class="slide about" data-stage aria-label="About">
+        <div class="slot" data-slot="portrait"></div>
+        <div class="t">
+          <h2>I plan around the guest, not just the plan.</h2>
+          <p>I'm interested in how a destination or experience is designed, how it's marketed, and how it actually feels to the people going through it.</p>
+        </div>
+        <div class="slot" data-slot="venue"></div>
+        <div class="slot" data-slot="lobby"></div>
+      </section>
 
-  <section class="chapter taller" id="focus" data-chapter>
-    <div class="pin"><div class="wrap">
-      <div class="copy">
-        <h2 class="small">What I focus on</h2>
-        <ol class="focus" id="focus-list">
-          <li><h3>Event planning</h3><p>Concept, logistics and run-of-show thinking for events of different scales.</p><p class="feel"><b>What a guest should feel</b> Everything seems to happen at just the right time.</p></li>
-          <li><h3>Tourism &amp; hospitality</h3><p>Destinations, guest experience and service operations.</p><p class="feel"><b>What a guest should feel</b> I feel looked after from the moment I arrive.</p></li>
-          <li><h3>Branding &amp; advertising</h3><p>Positioning and messaging for experiences, venues and destinations.</p><p class="feel"><b>What a guest should feel</b> I knew what kind of day this would be before I booked.</p></li>
-          <li><h3>Consumer behaviour</h3><p>What drives guest decisions before, during and after.</p><p class="feel"><b>What a guest should feel</b> It feels like someone thought about what I'd want next.</p></li>
-          <li><h3>On-the-ground coordination</h3><p>Keeping vendors, timelines and people on track.</p><p class="feel"><b>What a guest should feel</b> If anything went wrong, I never noticed.</p></li>
+      <section class="slide path" data-stage aria-label="Education">
+        <div class="path-head"><div class="slot round" data-slot="portrait"></div><h2 class="t">Where I am, and where I'm heading</h2></div>
+        <ol class="t">
+          <li><b>Now</b><div><h3>BSc (Hons) Event, Tourism &amp; Hospitality Management</h3><p>NSBM Green University, Plymouth University pathway. Year 3, Semester 1.</p></div></li>
+          <li><b>Next</b><div><h3>Internship or placement</h3><p>In events, tourism or hospitality.</p></div></li>
         </ol>
-        <div class="dots" id="dots"></div>
-      </div>
-    </div></div>
-  </section>
+        <div class="slot" data-slot="lobby"></div>
+        <div class="slot" data-slot="venue"></div>
+        <div class="slot" data-slot="drinks"></div>
+      </section>
 
-  <section class="chapter flow" id="plan" data-chapter>
-    <div class="wrap plan">
+      <section class="slide event" data-stage aria-label="Featured event">
+        <div class="slot" data-slot="event"></div>
+        <div class="t">
+          <h2><mark>Event name</mark></h2>
+          <p><mark>Your role and the date</mark></p>
+          <p><mark>What the event was, what you did and how it went. This will come from your LinkedIn post.</mark></p>
+        </div>
+        <div class="strip"><div class="slot" data-slot="venue"></div><div class="slot" data-slot="lobby"></div><div class="slot" data-slot="print"></div><div class="slot" data-slot="drinks"></div><div class="slot" data-slot="crew"></div></div>
+      </section>
+
+      <section class="slide skills" data-stage aria-label="Skills">
+        <h2 class="t">What I bring</h2>
+        <ul>
+          <li><div class="slot" data-slot="venue"></div><div class="t"><h3>Event planning</h3><p>Concept, logistics and run-of-show thinking for events of different scales.</p></div></li>
+          <li><div class="slot" data-slot="lobby"></div><div class="t"><h3>Tourism &amp; hospitality</h3><p>Destinations, guest experience and service operations.</p></div></li>
+          <li><div class="slot" data-slot="print"></div><div class="t"><h3>Branding &amp; advertising</h3><p>Positioning and messaging for experiences, venues and destinations.</p></div></li>
+          <li><div class="slot" data-slot="drinks"></div><div class="t"><h3>Consumer behaviour</h3><p>What drives guest decisions before, during and after.</p></div></li>
+          <li><div class="slot" data-slot="crew"></div><div class="t"><h3>On&#8209;the&#8209;ground coordination</h3><p>Keeping vendors, timelines and people on track.</p></div></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="flow" id="plan" data-stage>
+    <div class="strip"><div class="slot" data-slot="venue"></div><div class="slot" data-slot="lobby"></div><div class="slot" data-slot="print"></div><div class="slot" data-slot="drinks"></div><div class="slot" data-slot="crew"></div></div>
+    <div class="plan">
       <form id="planner">
         <h2>Plan one with me</h2>
         <p>Pick a few things and I'll sketch the day. It's a starting point we can change together.</p>
@@ -125,12 +128,15 @@
     </div>
   </section>
 
-  <section class="chapter flow" id="contact" data-chapter>
-    <div class="wrap contact">
+  <section class="flow contact" id="contact" data-stage>
+    <div class="slot" data-slot="venue"></div>
+    <div class="contact-in">
       <div>
+        <div class="slot round" data-slot="portrait"></div>
         <h2>Let's plan something worth attending.</h2>
         <p>I'm open to internships, placements and collaboration in events, tourism and hospitality.</p>
-        <button class="btn ghost" type="button" id="celebrate">Light the sky</button>
+        <a class="btn" data-link="cv">Download CV</a>
+        <ul class="social"><li><a data-link="linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a></li><li><a data-link="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-2.28-2.28c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23a3.72 3.72 0 0 1 2.28-2.28c.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.7a6.14 6.14 0 1 0 0 12.28 6.14 6.14 0 0 0 0-12.28zm0 10.13a3.99 3.99 0 1 1 0-7.98 3.99 3.99 0 0 1 0 7.98zm6.4-10.38a1.44 1.44 0 1 1-2.87 0 1.44 1.44 0 0 1 2.87 0z"/></svg></a></li><li><a data-link="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a></li></ul>
       </div>
       <form action="https://formspree.io/f/xwlerlgz" method="POST">
         <label for="email">Your email</label>
@@ -140,9 +146,10 @@
         <button class="btn" type="submit">Send message</button>
       </form>
     </div>
-    <footer class="wrap"><span>© 2026 Pathum Sankalpa</span><a href="#top">Back to morning</a></footer>
+    <footer><span>© 2026 Pathum Sankalpa</span><a href="#top">Back to top</a></footer>
   </section>
 </main>
+<p class="toast" id="toast" role="status"></p>
 <script src="script.js"></script>
 </body>
 </html>
