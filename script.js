@@ -1,4 +1,6 @@
-// ---------- Fill these in: an empty one shows as "to be added" ----------
+// ---------- Fill these in ----------
+// Without a CV file the button reads "Ask for my CV" and opens the contact form.
+// A social logo without a link says it is coming soon.
 const LINKS = {
   cv: '',        // e.g. 'Pathum-Sankalpa-CV.pdf', uploaded next to index.html
   linkedin: '',
@@ -23,12 +25,26 @@ const LINKS = {
       if (key === 'cv') a.setAttribute('download', ''); else { a.target = '_blank'; a.rel = 'noopener'; }
       return;
     }
-    a.classList.add('missing'); a.href = '#';
+    if (key === 'cv') {
+      a.textContent = 'Ask for my CV'; a.href = '#contact';
+      a.addEventListener('click', () => { const m = $('message'); if (!m.value.trim()) m.value = 'Hi Pathum, please could you send me your CV?'; });
+      return;
+    }
+    a.href = '#';
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      $('toast').textContent = `${key === 'cv' ? 'The CV file' : `The ${a.getAttribute('aria-label')} link`} still needs to be added.`;
+      $('toast').textContent = `${a.getAttribute('aria-label')} link coming soon.`;
       $('toast').classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2600);
     });
+  });
+
+  // ---------- Light and dark ----------
+  const themeButton = $('theme');
+  const setTheme = (t) => { root.dataset.theme = t; themeButton.setAttribute('aria-pressed', t === 'dark'); document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0A171D' : '#0D2B36'; };
+  setTheme(root.dataset.theme);
+  themeButton.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(t); try { localStorage.setItem('theme', t); } catch (e) { /* private browsing */ }
   });
 
   // ---------- Morph ----------
@@ -84,7 +100,6 @@ const LINKS = {
       s.visibility = o > .01 ? 'visible' : 'hidden';
       s.opacity = o; s.width = `${w}px`; s.height = `${h}px`; s.borderRadius = `${mix(a.r, b.r, k)}px`;
       s.transform = `translate3d(${mix(a.x, b.x, k)}px, ${mix(a.y, b.y, k)}px, 0)`;
-      p.el.classList.toggle('tiny', w < 130);
     });
     // Text hands over in the middle of the morph
     for (let n = 0; n < DECK; n++) {

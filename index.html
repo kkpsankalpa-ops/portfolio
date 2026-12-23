@@ -11,6 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Set light or dark before the page is drawn: the visitor's last choice, or their device setting
+  (() => { let t; try { t = localStorage.getItem('theme'); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); })();
+</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -23,8 +27,9 @@
   <figure data-panel="print"><img src="img/print.webp" alt=""></figure>
   <figure data-panel="drinks"><img src="img/drinks.webp" alt=""></figure>
   <figure data-panel="crew"><img src="img/crew.webp" alt=""></figure>
-  <figure data-panel="event" class="todo"><span>Your event photo</span></figure>
-  <figure data-panel="portrait" class="todo"><span>Your photo</span></figure>
+  <figure data-panel="event"><img src="img/supper.webp" alt=""></figure>
+  <!-- Your photo: replace img/portrait.webp and delete the <span> -->
+  <figure data-panel="portrait"><img src="img/portrait.webp" alt=""><span class="initials">PS</span></figure>
 </div>
 
 <nav aria-label="Main" id="nav">
@@ -34,6 +39,7 @@
     <li><a href="#event">Event</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="moon" d="M20.7 14.6A9 9 0 0 1 9.4 3.3a9 9 0 1 0 11.3 11.3z"/><g class="sun"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></g></svg></button></li>
   </ul>
 </nav>
 
@@ -66,7 +72,7 @@
       <section class="slide path" data-stage aria-label="Education">
         <div class="path-head"><div class="slot round" data-slot="portrait"></div><h2 class="t">Where I am, and where I'm heading</h2></div>
         <ol class="t">
-          <li><b>Now</b><div><h3>BSc (Hons) Event, Tourism &amp; Hospitality Management</h3><p>NSBM Green University, Plymouth University pathway. Year 3, Semester 1.</p></div></li>
+          <li><b>Now</b><div><h3>BSc (Hons) Event, Tourism &amp; Hospitality Management</h3><p>NSBM Green University, Plymouth University pathway. Year&nbsp;3, Semester&nbsp;1.</p></div></li>
           <li><b>Next</b><div><h3>Internship or placement</h3><p>In events, tourism or hospitality.</p></div></li>
         </ol>
         <div class="slot" data-slot="lobby"></div>
@@ -74,12 +80,13 @@
         <div class="slot" data-slot="drinks"></div>
       </section>
 
-      <section class="slide event" data-stage aria-label="Featured event">
+      <section class="slide event" data-stage aria-label="Concept event">
         <div class="slot" data-slot="event"></div>
         <div class="t">
-          <h2><mark>Event name</mark></h2>
-          <p><mark>Your role and the date</mark></p>
-          <p><mark>What the event was, what you did and how it went. This will come from your LinkedIn post.</mark></p>
+          <p class="kind">Concept event</p>
+          <h2>The Courtyard Supper</h2>
+          <p>An idea I'd love to run: thirty guests, one long table, and each dish introduced by the person who cooked it.</p>
+          <p>Lamps are lit as people arrive, the food comes out in small waves, and nobody has to wonder what happens next.</p>
         </div>
         <div class="strip"><div class="slot" data-slot="venue"></div><div class="slot" data-slot="lobby"></div><div class="slot" data-slot="print"></div><div class="slot" data-slot="drinks"></div><div class="slot" data-slot="crew"></div></div>
       </section>
