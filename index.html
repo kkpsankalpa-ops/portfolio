@@ -2,464 +2,154 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pathum — Event, Tourism & Hospitality Management</title>
-<link rel="icon" href="data:,">
-<meta name="description" content="Pathum — Event, Tourism & Hospitality Management student portfolio.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #16242E;
-    --ink-soft: #263A46;
-    --paper: #F5F1E6;
-    --paper-dim: #EAE3D2;
-    --gold: #C99A3D;
-    --teal: #2F6E68;
-    --line: rgba(22,36,46,0.14);
-    --line-on-dark: rgba(245,241,230,0.18);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-  }
-
-  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 500; letter-spacing: -0.01em; }
-
-  .eyebrow {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--teal);
-  }
-
-  a { color: inherit; }
-
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
-
-  /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(245,241,230,0.9);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
-  .nav-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.05rem; }
-  .nav-links { display: flex; gap: 28px; list-style: none; }
-  .nav-links a {
-    text-decoration: none; font-size: 0.9rem; font-weight: 500;
-    color: var(--ink-soft); transition: color 0.2s;
-  }
-  .nav-links a:hover, .nav-links a:focus-visible { color: var(--teal); }
-
-  /* HERO */
-  .hero {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 88px 0 96px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
-  .hero-eyebrow { color: var(--gold); font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.08; margin-bottom: 20px; }
-  .hero h1 em { font-style: italic; color: var(--gold); }
-  .hero p.lead { font-size: 1.05rem; color: rgba(245,241,230,0.78); max-width: 46ch; margin-bottom: 32px; }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px; border-radius: 999px;
-    font-weight: 600; font-size: 0.92rem; text-decoration: none;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--gold); color: var(--ink); }
-  .btn-ghost { border: 1px solid var(--line-on-dark); color: var(--paper); }
-
-  /* Boarding pass signature element */
-  .pass {
-    background: var(--paper);
-    color: var(--ink);
-    border-radius: 14px;
-    position: relative;
-    box-shadow: 0 24px 48px rgba(0,0,0,0.35);
-    display: flex;
-    transform: rotate(2deg);
-  }
-  .pass-main { flex: 1; padding: 24px 22px; }
-  .pass-stub {
-    width: 84px;
-    border-left: 2px dashed var(--line);
-    padding: 24px 12px;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  }
-  .pass-stub .rot {
-    writing-mode: vertical-rl; transform: rotate(180deg);
-    font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--teal);
-  }
-  .pass::before, .pass::after {
-    content: ''; position: absolute; width: 22px; height: 22px;
-    background: var(--ink); border-radius: 50%; top: 50%; transform: translateY(-50%);
-  }
-  .pass::before { left: calc(100% - 84px - 11px); }
-  .pass-route { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
-  .pass-route .code { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 1.5rem; }
-  .pass-route .label { font-size: 0.68rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
-  .pass-arrow { color: var(--gold); font-size: 1.2rem; margin-top: 4px; }
-  .pass-field { margin-bottom: 12px; }
-  .pass-field .k { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; }
-  .pass-field .v { font-size: 0.92rem; font-weight: 600; }
-  .pass-barcode { display: flex; gap: 2px; align-items: flex-end; height: 26px; margin-top: 4px; }
-  .pass-barcode div { width: 3px; background: var(--ink); }
-
-  section { padding: 88px 0; }
-  section + section { border-top: 1px solid var(--line); }
-
-  .section-head { margin-bottom: 44px; max-width: 60ch; }
-  .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 10px; }
-
-  /* ABOUT */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  .about-grid p { color: var(--ink-soft); margin-bottom: 16px; }
-  .stat-list { display: grid; gap: 18px; }
-  .stat { border-left: 2px solid var(--gold); padding-left: 16px; }
-  .stat .num { font-family: 'Fraunces', serif; font-size: 1.6rem; }
-  .stat .desc { font-size: 0.85rem; color: var(--ink-soft); }
-
-  /* SKILLS */
-  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .skill-card {
-    background: var(--paper-dim); border-radius: 10px; padding: 22px;
-    border: 1px solid var(--line);
-  }
-  .skill-card .tag { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; }
-  .skill-card h3 { font-size: 1.05rem; margin: 8px 0 6px; }
-  .skill-card p { font-size: 0.87rem; color: var(--ink-soft); }
-
-  /* ITINERARY / EXPERIENCE */
- .itinerary { position: relative; padding-left: 34px; }
- .itinerary-line {
-  position: absolute; left: 6px; top: 6px; bottom: 6px; width: 1px;
-  background: var(--teal);
-  transform: scaleY(0);
-  transform-origin: top;
-}
- .stop { position: relative; padding-bottom: 40px; }
-  .stop:last-child { padding-bottom: 0; }
-  .stop::before {
-    content: ''; position: absolute; left: -34px; top: 4px; width: 13px; height: 13px;
-    border-radius: 50%; background: var(--paper); border: 2px solid var(--teal);
-  }
-  .stop .time { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-  .stop h3 { font-size: 1.1rem; margin-bottom: 4px; }
-  .stop p { color: var(--ink-soft); font-size: 0.92rem; max-width: 60ch; }
-
-/* CONTACT */
-  .contact { background: var(--ink); color: var(--paper); }
-  .contact .wrap { text-align: center; }
-  .contact h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 14px; }
-  .contact p { color: rgba(245,241,230,0.75); max-width: 50ch; margin: 0 auto 32px; }
-  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-
-  .contact-form {
-    max-width: 480px;
-    margin: 0 auto;
-    text-align: left;
-    display: grid;
-    gap: 14px;
-  }
-  .contact-form input,
-  .contact-form textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--line-on-dark);
-    background: rgba(245,241,230,0.08);
-    color: var(--paper);
-    font-family: 'Inter', sans-serif;
-    font-size: 0.92rem;
-  }
-  .contact-form input::placeholder,
-  .contact-form textarea::placeholder { color: rgba(245,241,230,0.5); }
-  .contact-form textarea { min-height: 120px; resize: vertical; }
-  .contact-form button { justify-self: start; border: none; cursor: pointer; }
-
-  .social-icons {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 28px;
-  }
-  .social-icons a {
-    width: 42px; height: 42px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
-    border: 1px solid var(--line-on-dark);
-    color: var(--paper);
-    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-  }
-  .social-icons a:hover {
-    background: var(--gold);
-    color: var(--ink);
-    transform: translateY(-2px);
-  }
-
-  footer { padding: 28px 0; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
-
-  @media (max-width: 820px) {
-    .hero .wrap { grid-template-columns: 1fr; }
-    .pass { transform: none; margin-top: 12px; }
-    .about-grid, .skills-grid { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .btn:hover { transform: none; }
-  }
-
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathum Sankalpa | Events, Tourism &amp; Hospitality</title>
+<meta name="description" content="Pathum Sankalpa is an Event, Tourism and Hospitality Management student at NSBM Green University, open to internships, placements and collaboration.">
+<meta name="theme-color" content="#1D1238">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D1238'/%3E%3Cpath d='M16 6 28 17H4z' fill='%23FFB31A'/%3E%3Cpath d='M7 17h18v9H7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
-<nav>
-  <div class="wrap">
-    <div class="nav-name">Pathum Sankalpa</div>
-    <ul class="nav-links">
+<header class="hero" id="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="#top">Pathum Sankalpa</a>
+    <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
+      <li><a href="#focus">Focus</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-  </div>
-</nav>
+  </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <div class="hero-eyebrow">Event · Tourism · Hospitality Management</div>
-      <h1>Designing experiences people <em>remember</em>, not just attend.</h1>
-      <p class="lead">I'm Pathum, a hospitality and events student who thinks in guest journeys, consumer behaviour, and the small operational details that make a destination or event actually work.</p>
-      <div class="hero-ctas">
-        <a href="#experience" class="btn btn-primary">See my work</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
-      </div>
+  <div class="wrap intro">
+    <h1>I plan the day guests remember.</h1>
+    <div class="intro-side">
+      <p>I'm Pathum, an events, tourism and hospitality student. I think in guest journeys, and in the small operational details that make them work.</p>
+      <a class="btn" href="#contact">Get in touch</a>
     </div>
+  </div>
 
-    <div class="pass" aria-hidden="false">
-      <div class="pass-main">
-        <div class="pass-route">
-          <div>
-            <div class="code">STU</div>
-            <div class="label">Student</div>
-          </div>
-          <div class="pass-arrow">✈</div>
-          <div>
-            <div class="code">PRO</div>
-            <div class="label">Industry</div>
-          </div>
-        </div>
-        <div class="pass-field">
-          <div class="k">Passenger</div>
-          <div class="v">Pathum</div>
-        </div>
-        <div class="pass-field">
-          <div class="k">Programme</div>
-          <div class="v">BSc (Hons) Event, Tourism &amp; Hospitality Management</div>
-        </div>
-        <div class="pass-field">
-          <div class="k">Status</div>
-          <div class="v">Year 3, Semester 1</div>
-        </div>
+  <svg class="scene" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#FFE28A" stop-opacity=".9"/><stop offset="1" stop-color="#FFB31A" stop-opacity="0"/></radialGradient>
+      <g id="palm" class="land">
+        <path d="M-5 0C-2-60 4-110 16-158l8 3C14-108 8-60 8 0z" fill="#3B2350"/>
+        <g fill="#12695A">
+          <path d="M20-158C-5-190-45-186-66-150-38-166-8-166 20-158z"/>
+          <path d="M20-158C2-204-30-216-60-206-30-198-4-184 20-158z"/>
+          <path d="M20-158C24-206 52-224 86-216 58-204 38-186 20-158z"/>
+          <path d="M20-158C48-190 88-184 106-146 80-164 50-166 20-158z"/>
+          <path d="M20-158C-8-152-28-132-32-102-16-128 0-144 20-158z"/>
+          <path d="M20-158C50-150 68-130 70-98 56-126 40-142 20-158z"/>
+        </g>
+      </g>
+      <g id="guest"><circle cy="-35" r="6"/><path d="M-8 0v-18a8 8 0 0 1 16 0V0z"/></g>
+    </defs>
+
+    <g id="stars" fill="#fff">
+      <circle cx="90" cy="60" r="2"/><circle cx="210" cy="130" r="1.5"/><circle cx="330" cy="40" r="2"/><circle cx="470" cy="100" r="1.5"/><circle cx="560" cy="30" r="2"/><circle cx="650" cy="86" r="1.5"/><circle cx="780" cy="34" r="2"/><circle cx="880" cy="100" r="1.5"/><circle cx="1010" cy="50" r="2"/><circle cx="1140" cy="120" r="1.5"/><circle cx="1260" cy="44" r="2"/><circle cx="1370" cy="110" r="2"/>
+    </g>
+    <circle id="sun" r="44" fill="#FFF3C4"/>
+
+    <g class="land">
+    <path d="M0 270C150 190 270 180 420 250 560 180 700 170 860 240 1010 160 1180 170 1440 260V440H0z" fill="#5FA79A"/>
+    <path d="M0 320C200 260 380 270 560 310 780 260 1080 260 1440 310V440H0z" fill="#2F8573"/>
+    <path d="M0 372C300 340 1100 340 1440 372V440H0z" fill="#F7C873"/>
+
+    </g>
+
+    <use href="#palm" transform="translate(180 385) scale(1.25)"/>
+    <use href="#palm" transform="translate(290 378) scale(-.9 .9)"/>
+    <use href="#palm" transform="translate(1230 385) scale(-1.3 1.3)"/>
+    <use href="#palm" transform="translate(1110 376) scale(.85)"/>
+
+    <!-- marquee -->
+    <g class="land">
+      <path d="M560 270h320v110H560z" fill="#fff"/>
+      <path d="M560 270h40v110h-40zM640 270h40v110h-40zM760 270h40v110h-40zM840 270h40v110h-40z" fill="#F0437A"/>
+      <path d="M680 380v-70q40-44 80 0v70z" fill="#1D1238"/>
+      <path d="M720 160 900 270H540z" fill="#fff"/>
+      <path d="M720 160 600 270h-60zM720 160 700 270h-50zM720 160 790 270h-50zM720 160 900 270h-60z" fill="#F0437A"/>
+      <path d="M540 270h360q-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0z" fill="#FFB31A"/>
+      <path d="M718 118h4v46h-4z" fill="#3B2350"/><path d="M722 118l40 12-40 12z" fill="#FFB31A"/>
+    </g>
+    <path d="M418 200h5v182h-5zM1017 200h5v182h-5z" fill="#3B2350"/>
+
+    <g id="guests" fill="#3B2350">
+      <use href="#guest" x="470" y="396"/><use href="#guest" x="494" y="400"/><use href="#guest" x="930" y="398"/><use href="#guest" x="600" y="404"/><use href="#guest" x="955" y="402"/><use href="#guest" x="626" y="408"/><use href="#guest" x="836" y="406"/><use href="#guest" x="380" y="404"/><use href="#guest" x="1060" y="404"/><use href="#guest" x="812" y="410"/>
+    </g>
+    <g id="lights">
+      <circle cx="720" cy="345" r="95" fill="url(#glow)"/>
+      <path d="M680 380v-70q40-44 80 0v70z" fill="#FFD56B"/>
+    </g>
+    <g id="string"></g>
+  </svg>
+
+  <div class="dial">
+    <div class="wrap">
+      <div class="clock">
+        <output id="time" for="hour">18:30</output>
+        <p id="cue"><strong>Doors open.</strong> Can guests find the way in without asking?</p>
       </div>
-      <div class="pass-stub">
-        <div class="rot">NSBM · PLYMOUTH</div>
-        <div class="pass-barcode">
-          <div style="height:26px"></div><div style="height:14px"></div><div style="height:22px"></div>
-          <div style="height:10px"></div><div style="height:26px"></div><div style="height:18px"></div>
-          <div style="height:12px"></div><div style="height:24px"></div>
-        </div>
-      </div>
+      <label for="hour">Drag through an event day</label>
+      <input id="hour" type="range" min="6" max="23" step="0.25" value="18.5">
+      <div class="ends" aria-hidden="true"><span>Setup, 06:00</span><span>Last guest out, 23:00</span></div>
     </div>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap">
-    <div class="about-grid">
+<main>
+  <section id="about">
+    <div class="wrap about">
+      <h2>Built around the guest, not just the plan</h2>
       <div>
-        <div class="eyebrow">About</div>
-        <h2 style="margin-bottom:16px;">Built around the guest, not just the plan</h2>
-        <p>I'm a third-year student pursuing a BSc (Hons) in Event, Tourism &amp; Hospitality Management through the Plymouth University pathway at NSBM Green University. My interest sits at the intersection of event planning, tourism, branding, and consumer behaviour — how a destination or experience is designed, marketed, and actually felt by the people going through it.</p>
-        <p>This site is a work in progress — as I take on more coursework, projects, and placements, I'll keep adding to it.</p>
-      </div>
-      <div class="stat-list">
-        <div class="stat">
-          <div class="num">3rd Year</div>
-          <div class="desc">Semester 1 — BSc (Hons) Event, Tourism &amp; Hospitality Management</div>
-        </div>
-        <div class="stat">
-          <div class="num">NSBM</div>
-          <div class="desc">Green University, Plymouth University pathway</div>
-        </div>
-        <div class="stat">
-          <div class="num">4 Areas</div>
-          <div class="desc">Event planning, tourism, hospitality, branding &amp; consumer behaviour</div>
-        </div>
+        <p class="big">I'm interested in how a destination or experience is designed, how it's marketed, and how it actually feels to the people going through it.</p>
+        <p>That puts my work where event planning, tourism, branding and consumer behaviour meet. I'm studying all four, and looking for places to put them into practice.</p>
+        <dl>
+          <div><dt>Degree</dt><dd>BSc (Hons) Event, Tourism &amp; Hospitality Management</dd></div>
+          <div><dt>University</dt><dd>NSBM Green University, Plymouth University pathway</dd></div>
+          <div><dt>Stage</dt><dd>Year 3, Semester 1</dd></div>
+          <div><dt>Tools</dt><dd>Canva, Excel, event platforms</dd></div>
+        </dl>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Skills &amp; Focus</div>
-      <h2>What I bring to the table</h2>
+  <section id="focus">
+    <div class="wrap">
+      <h2>What I focus on</h2>
+      <ul class="focus">
+        <li><h3>Event planning</h3><p>Concept, logistics and run-of-show thinking for events of different scales.</p></li>
+        <li><h3>Tourism &amp; hospitality</h3><p>Destinations, guest experience and service operations.</p></li>
+        <li><h3>Branding &amp; advertising</h3><p>Positioning and messaging for experiences, venues and destinations.</p></li>
+        <li><h3>Consumer behaviour</h3><p>What drives guest decisions before, during and after.</p></li>
+        <li><h3>On-the-ground coordination</h3><p>Keeping vendors, timelines and people on track.</p></li>
+      </ul>
     </div>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="tag">Planning</div>
-        <h3>Event Planning</h3>
-        <p>Concept, logistics, and run-of-show thinking for events of different scales.</p>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Let's plan something worth attending.</h2>
+        <p>I'm open to internships, placements and collaboration in events, tourism and hospitality.</p>
       </div>
-      <div class="skill-card">
-        <div class="tag">Industry</div>
-        <h3>Tourism &amp; Hospitality</h3>
-        <p>Understanding destinations, guest experience, and service operations.</p>
-      </div>
-      <div class="skill-card">
-        <div class="tag">Marketing</div>
-        <h3>Branding &amp; Advertising</h3>
-        <p>Positioning and messaging for experiences, venues, and destinations.</p>
-      </div>
-      <div class="skill-card">
-        <div class="tag">Research</div>
-        <h3>Consumer Behaviour</h3>
-        <p>Understanding what drives guest decisions before, during, and after.</p>
-      </div>
-      <div class="skill-card">
-        <div class="tag">Operations</div>
-        <h3>On-the-ground Coordination</h3>
-        <p>Keeping moving parts — vendors, timelines, people — on track.</p>
-      </div>
-      <div class="skill-card">
-        <div class="tag">Add yours</div>
-        <h3>Software / Tools</h3>
-        <p>Canva, Excel, event platforms.</p>
-      </div>
+      <form action="https://formspree.io/f/xwlerlgz" method="POST">
+        <label for="email">Your email</label>
+        <input id="email" type="email" name="email" autocomplete="email" required>
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button class="btn" type="submit">Send message</button>
+      </form>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<section id="experience">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Experience</div>
-      <h2>Itinerary so far</h2>
-    </div>
-    <div class="itinerary">
-      <div class="itinerary-line"></div>
-      <div class="stop">
-        <div class="time">Now</div>
-        <h3>BSc (Hons) Event, Tourism &amp; Hospitality Management</h3>
-        <p>NSBM Green University — Plymouth University pathway. Currently in Year 2, Semester 2.</p>
-      </div>
-      <div class="stop">
-        <div class="time">Add a date</div>
-        <h3>Replace with a project, internship, or placement</h3>
-        <p>Swap this stop for real experience — a coursework project, part-time role, volunteering at an event, or an industry placement.</p>
-      </div>
-      <div class="stop">
-        <div class="time">Add a date</div>
-        <h3>Replace with another milestone</h3>
-        <p>Add as many stops as you need — each one is a &lt;div class="stop"&gt; block in the HTML.</p>
-      </div>
-      <div class="stop">
-        <div class="time">add a date</div>
-        <h3>Replace with another milestone</h3>
-        <p>add as many stops as you need each time</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="eyebrow" style="color:var(--gold);">Get in touch</div>
-    <h2>Let's plan something worth attending.</h2>
-    <p>Open to internships, placements, and collaboration in events, tourism, and hospitality.</p>
-    <form action="https://formspree.io/f/xwlerlgz" method="POST" class="contact-form">
-      <input type="email" name="email" placeholder="Your email" required>
-      <textarea name="message" placeholder="Your message" required></textarea>
-      <button type="submit" class="btn btn-primary">Send message</button>
-    </form>
-    <div class="social-icons">
-      <a href="#" aria-label="LinkedIn" title="LinkedIn">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-      </a>
-      <a href="#" aria-label="Facebook" title="Facebook">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
-      </a>
-      <a href="#" aria-label="Instagram" title="Instagram">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.7a6.14 6.14 0 1 0 0 12.28 6.14 6.14 0 0 0 0-12.28zm0 10.13a3.99 3.99 0 1 1 0-7.98 3.99 3.99 0 0 1 0 7.98zm6.4-10.38a1.44 1.44 0 1 1-2.87 0 1.44 1.44 0 0 1 2.87 0z"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">© 2026 Pathum. Built with HTML, CSS &amp; a little JS.</div>
-</footer>
-
-<script type="module">
-  import { animate, stagger, onScroll } from 'https://cdn.jsdelivr.net/npm/animejs/+esm';
-
-  animate('.pass', {
-    opacity: [0, 1],
-    translateY: [24, 0],
-    rotate: [0, 2],
-    duration: 900,
-    ease: 'outExpo',
-  });
-
-  animate('.itinerary-line', {
-    scaleY: [0, 1],
-    duration: 700,
-    ease: 'inOutQuad',
-    autoplay: onScroll({ target: '.itinerary', enter: 'bottom top', sync: true }),
-  });
-
-  animate('.stop', {
-    opacity: [0, 1],
-    translateY: [16, 0],
-    delay: stagger(120),
-    duration: 600,
-    ease: 'outQuad',
-    autoplay: onScroll({ target: '.itinerary', enter: 'bottom top' }),
-  });
-
-  animate('.skill-card', {
-    opacity: [0, 1],
-    translateY: [16, 0],
-    delay: stagger(70),
-    duration: 600,
-    ease: 'outQuad',
-    autoplay: onScroll({ target: '.skills-grid', enter: 'bottom top' }),
-  });
-</script>
-</script>
-
+<footer><div class="wrap"><span>© 2026 Pathum Sankalpa</span><a href="#top">Back to top</a></div></footer>
+<script src="script.js"></script>
 </body>
 </html>
