@@ -140,12 +140,12 @@
     if (sparks.childElementCount > 160) return;
     const colour = COLOURS[Math.floor(Math.random() * 3)];
     if (isDark()) {
-      for (let i = 0; i < 26; i++) {
-        const a = (i / 26) * Math.PI * 2, r = i % 2 ? 90 : 55;
-        const dot = make('circle', { cx: x, cy: y, r: i % 2 ? 4 : 3, fill: i % 2 ? colour : '#FFE7A8' });
-        const end = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r + 14}px)`;
-        go(dot, calm ? [{ transform: end, opacity: 1 }, { transform: end, opacity: 0 }]
-          : [{ transform: 'none', opacity: 1 }, { transform: end, opacity: 1, offset: 0.6 }, { transform: end, opacity: 0 }], 1300, 'cubic-bezier(.1,.7,.3,1)');
+      for (let i = 0; i < 42; i++) {
+        const a = (i / 14) * Math.PI * 2 + Math.floor(i / 14) * 0.2, r = [105, 70, 36][Math.floor(i / 14)];
+        const dot = make('circle', { cx: x, cy: y, r: 5, fill: i < 14 ? colour : i < 28 ? '#FFE7A8' : '#FFFFFF' });
+        const at = (k, drop) => `translate(${Math.cos(a) * r * k}px, ${Math.sin(a) * r * k + drop}px)`;
+        go(dot, calm ? [{ transform: at(1, 0), opacity: 1 }, { transform: at(1, 0), opacity: 0 }]
+          : [{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.7,.3,1)' }, { transform: at(1, 0), opacity: 1, offset: 0.55 }, { transform: at(1.08, 26), opacity: 0 }], 1500, 'linear');
       }
     } else {
       const g = make('g', {});

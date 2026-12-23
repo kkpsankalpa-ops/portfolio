@@ -97,7 +97,7 @@ legend { font-weight: 700; margin-bottom: 10px; }
 .chips input:checked + span { background: var(--ink); color: #fff; }
 .chips input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .view { margin-top: 28px; }
-.focus div { display: grid; }
+.focus div { display: grid; align-items: center; }
 .focus div p { grid-area: 1 / 1; transition: opacity .3s, transform .3s, visibility .3s; }
 .focus .as-guest, .focus.guest .as-planner { opacity: 0; visibility: hidden; transform: translateY(10px); }
 .focus.guest .as-guest { opacity: 1; visibility: visible; transform: none; }
