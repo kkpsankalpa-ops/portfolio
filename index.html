@@ -5,115 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pathum Sankalpa | Events, Tourism &amp; Hospitality</title>
 <meta name="description" content="Pathum Sankalpa is an Event, Tourism and Hospitality Management student at NSBM Green University, open to internships, placements and collaboration.">
-<meta name="theme-color" content="#1D1238">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D1238'/%3E%3Cpath d='M16 6 28 17H4z' fill='%23FFB31A'/%3E%3Cpath d='M7 17h18v9H7z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1450AE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111C4A'/%3E%3Crect x='14.5' y='4' width='3' height='4' fill='%23FFE9B8'/%3E%3Crect x='8' y='8' width='16' height='17' rx='6' fill='%23FFB65C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 
-<header class="hero" id="top">
-  <nav class="wrap" aria-label="Main">
-    <a class="name" href="#top">Pathum Sankalpa</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#focus">Focus</a></li>
-      <li><a href="#plan">Plan</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <div class="wrap intro">
-    <h1>I plan the day guests remember.</h1>
-    <div class="intro-side">
-      <p>I'm Pathum, an events, tourism and hospitality student. I think in guest journeys, and in the small operational details that make them work.</p>
-      <a class="btn" href="#contact">Get in touch</a>
+<!-- The painted world. It stays put while the page scrolls over it. -->
+<div class="stage" aria-hidden="true">
+  <div class="world" id="world">
+    <div class="layer" id="sky">
+      <picture class="day"><source media="(max-aspect-ratio: 7/10)" srcset="art/sky-day-s.webp"><img src="art/sky-day.webp" alt="" fetchpriority=high></picture>
+      <picture class="sunset"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/sky-sunset-s.webp"><img data-src="art/sky-sunset.webp" alt=""></picture>
+      <picture class="night"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/sky-night-s.webp"><img data-src="art/sky-night.webp" alt=""></picture>
+    </div>
+    <div class="layer" id="far">
+      <picture class="day"><source media="(max-aspect-ratio: 7/10)" srcset="art/far-day-s.webp"><img src="art/far-day.webp" alt="" fetchpriority=high></picture>
+      <picture class="sunset"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/far-sunset-s.webp"><img data-src="art/far-sunset.webp" alt=""></picture>
+      <picture class="night"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/far-night-s.webp"><img data-src="art/far-night.webp" alt=""></picture>
+    </div>
+    <div class="layer" id="mid">
+      <picture class="day"><source media="(max-aspect-ratio: 7/10)" srcset="art/mid-day-s.webp"><img src="art/mid-day.webp" alt="" fetchpriority=high></picture>
+      <picture class="sunset"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/mid-sunset-s.webp"><img data-src="art/mid-sunset.webp" alt=""></picture>
+      <picture class="night"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/mid-night-s.webp"><img data-src="art/mid-night.webp" alt=""></picture>
+    </div>
+    <div class="layer" id="near">
+      <picture class="day"><source media="(max-aspect-ratio: 7/10)" srcset="art/near-day-s.webp"><img src="art/near-day.webp" alt="" fetchpriority=high></picture>
+      <picture class="sunset"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/near-sunset-s.webp"><img data-src="art/near-sunset.webp" alt=""></picture>
+      <picture class="night"><source media="(max-aspect-ratio: 7/10)" data-srcset="art/near-night-s.webp"><img data-src="art/near-night.webp" alt=""></picture>
+      <svg id="set" viewBox="0 0 2400 1900"></svg>
     </div>
   </div>
+  <canvas id="air"></canvas>
+  <div class="scrim morning" id="morning"></div>
+  <div class="scrim" id="scrim"></div>
+</div>
 
-  <svg class="scene" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="glow"><stop offset="0" stop-color="#FFE28A" stop-opacity=".9"/><stop offset="1" stop-color="#FFB31A" stop-opacity="0"/></radialGradient>
-      <g id="palm" class="land">
-        <path d="M-5 0C-2-60 4-110 16-158l8 3C14-108 8-60 8 0z" fill="#3B2350"/>
-        <g fill="#12695A">
-          <path d="M20-158C-5-190-45-186-66-150-38-166-8-166 20-158z"/>
-          <path d="M20-158C2-204-30-216-60-206-30-198-4-184 20-158z"/>
-          <path d="M20-158C24-206 52-224 86-216 58-204 38-186 20-158z"/>
-          <path d="M20-158C48-190 88-184 106-146 80-164 50-166 20-158z"/>
-          <path d="M20-158C-8-152-28-132-32-102-16-128 0-144 20-158z"/>
-          <path d="M20-158C50-150 68-130 70-98 56-126 40-142 20-158z"/>
-        </g>
-      </g>
-      <g id="guest"><circle cy="-35" r="6"/><path d="M-8 0v-18a8 8 0 0 1 16 0V0z"/></g>
-    </defs>
+<nav aria-label="Main">
+  <a class="name" href="#top">Pathum Sankalpa</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#focus">Focus</a></li>
+    <li><a href="#plan">Plan</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<p class="clock" id="clock" aria-hidden="true"><b>09:00</b> <span>A clear morning</span></p>
 
-    <g id="stars" fill="#fff">
-      <circle cx="90" cy="60" r="2"/><circle cx="210" cy="130" r="1.5"/><circle cx="330" cy="40" r="2"/><circle cx="470" cy="100" r="1.5"/><circle cx="560" cy="30" r="2"/><circle cx="650" cy="86" r="1.5"/><circle cx="780" cy="34" r="2"/><circle cx="880" cy="100" r="1.5"/><circle cx="1010" cy="50" r="2"/><circle cx="1140" cy="120" r="1.5"/><circle cx="1260" cy="44" r="2"/><circle cx="1370" cy="110" r="2"/>
-    </g>
-    <circle id="sun" r="44" fill="#FFF3C4"/>
-
-    <g class="land">
-    <path d="M0 270C150 190 270 180 420 250 560 180 700 170 860 240 1010 160 1180 170 1440 260V440H0z" fill="#5FA79A"/>
-    <path d="M0 320C200 260 380 270 560 310 780 260 1080 260 1440 310V440H0z" fill="#2F8573"/>
-    <path d="M0 372C300 340 1100 340 1440 372V440H0z" fill="#F7C873"/>
-
-    </g>
-
-    <use href="#palm" transform="translate(180 385) scale(1.25)"/>
-    <use href="#palm" transform="translate(290 378) scale(-.9 .9)"/>
-    <use href="#palm" transform="translate(1230 385) scale(-1.3 1.3)"/>
-    <use href="#palm" transform="translate(1110 376) scale(.85)"/>
-
-    <!-- marquee -->
-    <g class="land">
-      <path d="M560 270h320v110H560z" fill="#fff"/>
-      <path d="M560 270h40v110h-40zM640 270h40v110h-40zM760 270h40v110h-40zM840 270h40v110h-40z" fill="#F0437A"/>
-      <path d="M680 380v-70q40-44 80 0v70z" fill="#1D1238"/>
-      <path d="M720 160 900 270H540z" fill="#fff"/>
-      <path d="M720 160 600 270h-60zM720 160 700 270h-50zM720 160 790 270h-50zM720 160 900 270h-60z" fill="#F0437A"/>
-      <path d="M540 270h360q-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0-15 24-30 0z" fill="#FFB31A"/>
-      <path d="M718 118h4v46h-4z" fill="#3B2350"/><path d="M722 118l40 12-40 12z" fill="#FFB31A"/>
-    </g>
-    <path d="M418 200h5v182h-5zM1017 200h5v182h-5z" fill="#3B2350"/>
-
-    <g id="guests" fill="#3B2350">
-      <use href="#guest" x="470" y="396"/><use href="#guest" x="494" y="400"/><use href="#guest" x="930" y="398"/><use href="#guest" x="600" y="404"/><use href="#guest" x="955" y="402"/><use href="#guest" x="626" y="408"/><use href="#guest" x="836" y="406"/><use href="#guest" x="380" y="404"/><use href="#guest" x="1060" y="404"/><use href="#guest" x="812" y="410"/>
-    </g>
-    <g id="lights">
-      <circle cx="720" cy="345" r="95" fill="url(#glow)"/>
-      <path d="M680 380v-70q40-44 80 0v70z" fill="#FFD56B"/>
-    </g>
-    <g id="string"></g>
-    <g id="sparks"></g>
-  </svg>
-
-  <div class="dial">
+<main id="top">
+  <header class="chapter hero" data-chapter>
     <div class="wrap">
-      <div class="clock">
-        <output id="time" for="hour">18:30</output>
-        <p id="cue"><strong>Doors open.</strong> Can guests find the way in without asking?</p>
-      </div>
-      <div class="actions">
-        <label for="hour">Drag through an event day</label>
-        <span><button type="button" id="play">Play the day</button><button type="button" id="launch">Release a balloon</button></span>
-      </div>
-      <input id="hour" type="range" min="6" max="23" step="0.25" value="18.5">
-      <div class="ends" aria-hidden="true"><span>Setup, 06:00</span><span>Last guest out, 23:00</span></div>
+      <h1>I plan the day guests remember.</h1>
+      <p>I'm Pathum, an events, tourism and hospitality student. Scroll, and watch one come together.</p>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
-  <section id="about">
-    <div class="wrap about">
-      <h2>Built around the guest, not just the plan</h2>
-      <div>
-        <p class="big">I'm interested in how a destination or experience is designed, how it's marketed, and how it actually feels to the people going through it.</p>
-        <p>That puts my work where event planning, tourism, branding and consumer behaviour meet. I'm studying all four, and looking for places to put them into practice.</p>
+  <section class="chapter tall" id="about" data-chapter>
+    <div class="pin"><div class="wrap">
+      <div class="copy rise">
+        <h2>Built around the guest, not just the plan</h2>
+        <p>I'm interested in how a destination or experience is designed, how it's marketed, and how it actually feels to the people going through it.</p>
         <dl>
           <div><dt>Degree</dt><dd>BSc (Hons) Event, Tourism &amp; Hospitality Management</dd></div>
           <div><dt>University</dt><dd>NSBM Green University, Plymouth University pathway</dd></div>
@@ -121,28 +76,26 @@
           <div><dt>Tools</dt><dd>Canva, Excel, event platforms</dd></div>
         </dl>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <section id="focus">
-    <div class="wrap">
-      <h2>What I focus on</h2>
-      <fieldset class="chips view">
-        <legend>See it as</legend>
-        <label><input type="radio" name="view" id="view-planner" value="planner" checked><span>What I plan</span></label>
-        <label><input type="radio" name="view" id="view-guest" value="guest"><span>What a guest should feel</span></label>
-      </fieldset>
-      <ul class="focus" id="focus-list">
-        <li><h3>Event planning</h3><div><p class="as-planner">Concept, logistics and run-of-show thinking for events of different scales.</p><p class="as-guest">Everything seems to happen at just the right time.</p></div></li>
-        <li><h3>Tourism &amp; hospitality</h3><div><p class="as-planner">Destinations, guest experience and service operations.</p><p class="as-guest">I feel looked after from the moment I arrive.</p></div></li>
-        <li><h3>Branding &amp; advertising</h3><div><p class="as-planner">Positioning and messaging for experiences, venues and destinations.</p><p class="as-guest">I knew what kind of day this would be before I booked.</p></div></li>
-        <li><h3>Consumer behaviour</h3><div><p class="as-planner">What drives guest decisions before, during and after.</p><p class="as-guest">It feels like someone thought about what I'd want next.</p></div></li>
-        <li><h3>On-the-ground coordination</h3><div><p class="as-planner">Keeping vendors, timelines and people on track.</p><p class="as-guest">If anything went wrong, I never noticed.</p></div></li>
-      </ul>
-    </div>
+  <section class="chapter taller" id="focus" data-chapter>
+    <div class="pin"><div class="wrap">
+      <div class="copy">
+        <h2 class="small">What I focus on</h2>
+        <ol class="focus" id="focus-list">
+          <li><h3>Event planning</h3><p>Concept, logistics and run-of-show thinking for events of different scales.</p><p class="feel"><b>What a guest should feel</b> Everything seems to happen at just the right time.</p></li>
+          <li><h3>Tourism &amp; hospitality</h3><p>Destinations, guest experience and service operations.</p><p class="feel"><b>What a guest should feel</b> I feel looked after from the moment I arrive.</p></li>
+          <li><h3>Branding &amp; advertising</h3><p>Positioning and messaging for experiences, venues and destinations.</p><p class="feel"><b>What a guest should feel</b> I knew what kind of day this would be before I booked.</p></li>
+          <li><h3>Consumer behaviour</h3><p>What drives guest decisions before, during and after.</p><p class="feel"><b>What a guest should feel</b> It feels like someone thought about what I'd want next.</p></li>
+          <li><h3>On-the-ground coordination</h3><p>Keeping vendors, timelines and people on track.</p><p class="feel"><b>What a guest should feel</b> If anything went wrong, I never noticed.</p></li>
+        </ol>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div></div>
   </section>
 
-  <section id="plan">
+  <section class="chapter flow" id="plan" data-chapter>
     <div class="wrap plan">
       <form id="planner">
         <h2>Plan one with me</h2>
@@ -172,24 +125,24 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section class="chapter flow" id="contact" data-chapter>
     <div class="wrap contact">
       <div>
         <h2>Let's plan something worth attending.</h2>
         <p>I'm open to internships, placements and collaboration in events, tourism and hospitality.</p>
+        <button class="btn ghost" type="button" id="celebrate">Light the sky</button>
       </div>
       <form action="https://formspree.io/f/xwlerlgz" method="POST">
         <label for="email">Your email</label>
         <input id="email" type="email" name="email" autocomplete="email" required>
         <label for="message">Your message</label>
-        <textarea id="message" name="message" rows="8" required></textarea>
+        <textarea id="message" name="message" rows="7" required></textarea>
         <button class="btn" type="submit">Send message</button>
       </form>
     </div>
+    <footer class="wrap"><span>© 2026 Pathum Sankalpa</span><a href="#top">Back to morning</a></footer>
   </section>
 </main>
-
-<footer><div class="wrap"><span>© 2026 Pathum Sankalpa</span><a href="#top">Back to top</a></div></footer>
 <script src="script.js"></script>
 </body>
 </html>
