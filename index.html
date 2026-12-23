@@ -21,6 +21,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#focus">Focus</a></li>
+      <li><a href="#plan">Plan</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -87,6 +88,7 @@
       <path d="M680 380v-70q40-44 80 0v70z" fill="#FFD56B"/>
     </g>
     <g id="string"></g>
+    <g id="sparks"></g>
   </svg>
 
   <div class="dial">
@@ -95,7 +97,10 @@
         <output id="time" for="hour">18:30</output>
         <p id="cue"><strong>Doors open.</strong> Can guests find the way in without asking?</p>
       </div>
-      <label for="hour">Drag through an event day</label>
+      <div class="actions">
+        <label for="hour">Drag through an event day</label>
+        <span><button type="button" id="play">Play the day</button><button type="button" id="launch">Release a balloon</button></span>
+      </div>
       <input id="hour" type="range" min="6" max="23" step="0.25" value="18.5">
       <div class="ends" aria-hidden="true"><span>Setup, 06:00</span><span>Last guest out, 23:00</span></div>
     </div>
@@ -122,13 +127,48 @@
   <section id="focus">
     <div class="wrap">
       <h2>What I focus on</h2>
-      <ul class="focus">
-        <li><h3>Event planning</h3><p>Concept, logistics and run-of-show thinking for events of different scales.</p></li>
-        <li><h3>Tourism &amp; hospitality</h3><p>Destinations, guest experience and service operations.</p></li>
-        <li><h3>Branding &amp; advertising</h3><p>Positioning and messaging for experiences, venues and destinations.</p></li>
-        <li><h3>Consumer behaviour</h3><p>What drives guest decisions before, during and after.</p></li>
-        <li><h3>On-the-ground coordination</h3><p>Keeping vendors, timelines and people on track.</p></li>
+      <fieldset class="chips view">
+        <legend>See it as</legend>
+        <label><input type="radio" name="view" id="view-planner" value="planner" checked><span>The planner</span></label>
+        <label><input type="radio" name="view" id="view-guest" value="guest"><span>A guest</span></label>
+      </fieldset>
+      <ul class="focus" id="focus-list">
+        <li><h3>Event planning</h3><div><p class="as-planner">Concept, logistics and run-of-show thinking for events of different scales.</p><p class="as-guest">“Everything seems to happen at just the right time.”</p></div></li>
+        <li><h3>Tourism &amp; hospitality</h3><div><p class="as-planner">Destinations, guest experience and service operations.</p><p class="as-guest">“I feel looked after from the moment I arrive.”</p></div></li>
+        <li><h3>Branding &amp; advertising</h3><div><p class="as-planner">Positioning and messaging for experiences, venues and destinations.</p><p class="as-guest">“I knew what kind of day this would be before I booked.”</p></div></li>
+        <li><h3>Consumer behaviour</h3><div><p class="as-planner">What drives guest decisions before, during and after.</p><p class="as-guest">“It feels like someone thought about what I'd want next.”</p></div></li>
+        <li><h3>On-the-ground coordination</h3><div><p class="as-planner">Keeping vendors, timelines and people on track.</p><p class="as-guest">“If anything went wrong, I never noticed.”</p></div></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="wrap plan">
+      <form id="planner">
+        <h2>Plan one with me</h2>
+        <p>Pick a few things and I'll sketch the day. It's a starting point we can change together.</p>
+        <fieldset class="chips">
+          <legend>What are we planning?</legend>
+          <label><input type="radio" name="type" value="wedding" checked><span>Wedding</span></label>
+          <label><input type="radio" name="type" value="conference"><span>Conference</span></label>
+          <label><input type="radio" name="type" value="festival"><span>Festival</span></label>
+          <label><input type="radio" name="type" value="launch"><span>Product launch</span></label>
+          <label><input type="radio" name="type" value="tour"><span>Day tour</span></label>
+        </fieldset>
+        <fieldset class="chips">
+          <legend>How should it feel?</legend>
+          <label><input type="radio" name="mood" value="relaxed" checked><span>Relaxed</span></label>
+          <label><input type="radio" name="mood" value="lively"><span>Lively</span></label>
+          <label><input type="radio" name="mood" value="formal"><span>Formal</span></label>
+        </fieldset>
+        <label class="count" for="size">How many guests? <output id="size-out" for="size">120</output></label>
+        <input id="size" type="range" min="20" max="500" step="10" value="120">
+      </form>
+      <div class="sheet">
+        <h3 id="sheet-title">Wedding for 120</h3>
+        <ol id="sheet"></ol>
+        <button class="btn" type="button" id="use-plan">Send me this plan</button>
+      </div>
     </div>
   </section>
 
@@ -142,7 +182,7 @@
         <label for="email">Your email</label>
         <input id="email" type="email" name="email" autocomplete="email" required>
         <label for="message">Your message</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
+        <textarea id="message" name="message" rows="8" required></textarea>
         <button class="btn" type="submit">Send message</button>
       </form>
     </div>

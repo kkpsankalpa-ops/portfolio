@@ -92,26 +92,132 @@
       $('cue').dataset.at = cue[0];
       $('cue').innerHTML = `<strong>${cue[1]}</strong> ${cue[2]}`;
     }
+    $('launch').textContent = h >= 19.5 ? 'Set off a firework' : 'Release a balloon';
     slider.setAttribute('aria-valuetext', `${time}. ${cue[1]} ${cue[2]}`);
   }
 
-  // On load, run from morning to doors open once, unless the visitor takes over.
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stop = () => { playing = false; };
-  slider.addEventListener('pointerdown', stop);
-  slider.addEventListener('keydown', stop);
-  slider.addEventListener('input', () => { stop(); render(+slider.value); });
-
-  const END = 18.5, START = 9, MS = 3200;
-  let t0;
-  function frame(now) {
-    if (!playing) return;
-    t0 ??= now;
-    const p = Math.min(1, (now - t0) / MS);
-    const h = START + (END - START) * (1 - (1 - p) ** 3);
-    slider.value = h;
-    render(h);
-    if (p < 1) requestAnimationFrame(frame);
+  // The day can play itself: once on load, and again from the button.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const playBtn = $('play');
+  let run = 0;
+  const set = (h) => { slider.value = h; render(h); };
+  const stop = () => { run++; playBtn.textContent = 'Play the day'; };
+  function play(from, to, ms, ease = (p) => p) {
+    const id = ++run;
+    let t0;
+    set(from);
+    requestAnimationFrame(function frame(now) {
+      if (id !== run) return;
+      t0 ??= now;
+      const p = Math.min(1, (now - t0) / ms);
+      set(from + (to - from) * ease(p));
+      if (p < 1) requestAnimationFrame(frame); else stop();
+    });
   }
-  if (playing) { render(START); requestAnimationFrame(frame); } else render(+slider.value);
+  slider.addEventListener('pointerdown', stop);
+  slider.addEventListener('input', () => { stop(); render(+slider.value); });
+  playBtn.addEventListener('click', () => {
+    if (playBtn.textContent === 'Pause') return stop();
+    const from = +slider.value >= 22.9 || +slider.value === 18.5 ? 6 : +slider.value;
+    play(from, 23, (23 - from) * (calm ? 1200 : 800));
+    playBtn.textContent = 'Pause';
+  });
+
+  // Tap the sky: balloons by day, fireworks after dark.
+  const scene = document.querySelector('.scene');
+  const sparks = $('sparks');
+  const COLOURS = ['#FFB31A', '#F0437A', '#8FD0FF', '#FFFFFF'];
+  const isDark = () => +slider.value >= 19.5;
+  const make = (tag, attrs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    sparks.append(el);
+    return el;
+  };
+  const go = (el, frames, ms, easing) => { el.animate(frames, { duration: ms, easing, fill: 'forwards' }).onfinish = () => el.remove(); };
+
+  function launch(x, y) {
+    if (sparks.childElementCount > 160) return;
+    const colour = COLOURS[Math.floor(Math.random() * 3)];
+    if (isDark()) {
+      for (let i = 0; i < 26; i++) {
+        const a = (i / 26) * Math.PI * 2, r = i % 2 ? 90 : 55;
+        const dot = make('circle', { cx: x, cy: y, r: i % 2 ? 4 : 3, fill: i % 2 ? colour : '#FFE7A8' });
+        const end = `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r + 14}px)`;
+        go(dot, calm ? [{ transform: end, opacity: 1 }, { transform: end, opacity: 0 }]
+          : [{ transform: 'none', opacity: 1 }, { transform: end, opacity: 1, offset: 0.6 }, { transform: end, opacity: 0 }], 1300, 'cubic-bezier(.1,.7,.3,1)');
+      }
+    } else {
+      const g = make('g', {});
+      g.innerHTML = `<path d="M${x} ${y + 26}q-8 20 0 42" fill="none" stroke="#3B2350" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="20" ry="25" fill="${colour === '#8FD0FF' ? '#FFFFFF' : colour}"/><path d="M${x} ${y + 23}l-5 8h10z" fill="#3B2350"/>`;
+      go(g, calm ? [{ opacity: 1 }, { opacity: 0 }]
+        : [{ transform: 'none', opacity: 1 }, { transform: 'translate(24px, -260px)', opacity: 1, offset: 0.8 }, { transform: 'translate(10px, -330px)', opacity: 0 }], calm ? 1500 : 4200, 'ease-in');
+    }
+    // The crowd notices
+    if (!calm) guests.forEach((g, i) => g.animate([{ transform: 'none' }, { transform: 'translateY(-12px)' }, { transform: 'none' }], { duration: 380, delay: 150 + i * 35, easing: 'ease-out' }));
+  }
+  scene.addEventListener('click', (e) => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(scene.getScreenCTM().inverse());
+    launch(p.x, p.y);
+  });
+  $('launch').addEventListener('click', () => {
+    const half = Math.min(620, (scene.clientWidth / scene.getScreenCTM().a) / 2 - 60);
+    launch(720 + (Math.random() * 2 - 1) * half, 50 + Math.random() * 90);
+  });
+
+  if (calm) render(+slider.value);
+  else play(9, 18.5, 3200, (p) => 1 - (1 - p) ** 3);
+
+  // Focus list: the same work, seen by the planner or by a guest
+  document.querySelectorAll('[name=view]').forEach((r) => r.addEventListener('change', () => {
+    $('focus-list').classList.toggle('guest', r.value === 'guest');
+  }));
+
+  // Planner: choices in, run sheet out
+  const PLANS = {
+    wedding: ['Wedding', [['10:00', 'Venue dressed, suppliers checked in'], ['15:30', 'Guests arrive to a welcome drink'], ['16:30', 'Ceremony'], ['18:30', 'Dinner and speeches'], ['20:30', 'First dance'], ['23:00', 'Last guests leave']]],
+    conference: ['Conference', [['07:00', 'Stage, sound and badges tested'], ['08:30', 'Registration and coffee'], ['09:30', 'Opening talk'], ['12:30', 'Lunch and introductions'], ['14:00', 'Breakout sessions'], ['17:00', 'Closing and networking']]],
+    festival: ['Festival', [['08:00', 'Site walk and safety check'], ['14:00', 'Gates open'], ['15:00', 'First act and food stalls'], ['18:30', 'Sunset set'], ['21:00', 'Headline act'], ['23:00', 'Site clear']]],
+    launch: ['Product launch', [['13:00', 'Set build and full rehearsal'], ['17:30', 'Guests and press arrive'], ['18:30', 'The reveal'], ['19:00', 'Hands-on time with the product'], ['20:00', 'Food, drinks and conversations'], ['21:30', 'Guests leave with something to share']]],
+    tour: ['Day tour', [['07:30', 'Pick-up and a short welcome'], ['09:00', 'First stop, before the crowds'], ['12:30', 'Lunch somewhere local'], ['14:30', 'Second stop, at an easy pace'], ['17:00', 'Sunset viewpoint'], ['19:00', 'Drop-off']]],
+  };
+  // [index of the entry it adds to, note]
+  const MOODS = {
+    relaxed: [3, 'with plenty of free time around it'],
+    lively: [4, 'with music to lift the energy'],
+    formal: [1, 'with hosts greeting people by name'],
+  };
+  const form = $('planner'), size = $('size'), message = $('message');
+  let lastPlan = '';
+
+  function plan() {
+    const n = +size.value;
+    const [name, base] = PLANS[form.elements.type.value];
+    const [at, note] = MOODS[form.elements.mood.value];
+    const rows = base.map(([t, what], i) => [t, i === at ? `${what}, ${note}` : what]);
+    if (n >= 300) rows[1][1] += '. Staggered arrival times keep queues short';
+    else if (n >= 150) rows[1][1] += '. A second check-in point keeps queues short';
+    return { title: `${name} for ${n}`, mood: form.elements.mood.value, rows };
+  }
+  function drawPlan(animate) {
+    const p = plan();
+    $('size-out').textContent = size.value;
+    $('sheet-title').textContent = p.title;
+    $('sheet').innerHTML = p.rows.map(([t, what]) => `<li><time>${t}</time><span>${what}</span></li>`).join('');
+    if (animate && !calm) [...$('sheet').children].forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: i * 50, easing: 'ease-out', fill: 'backwards' }));
+  }
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('change', (e) => { if (e.target !== size) drawPlan(true); });
+  size.addEventListener('input', () => drawPlan(false));
+  $('use-plan').addEventListener('click', () => {
+    const p = plan();
+    const text = `Hi Pathum, I'd like to talk about this plan.\n\n${p.title}, ${p.mood}\n${p.rows.map((r) => r.join('  ')).join('\n')}\n`;
+    // Keep anything the visitor typed; only swap out a plan added earlier
+    if (lastPlan && message.value.includes(lastPlan)) message.value = message.value.replace(lastPlan, () => text);
+    else message.value = message.value.trim() ? `${message.value.trim()}\n\n${text}` : text;
+    lastPlan = text;
+    $('contact').scrollIntoView();
+    $('email').focus({ preventScroll: true });
+  });
+  drawPlan(false);
 })();
